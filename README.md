@@ -133,6 +133,8 @@ terraform init
 terraform apply
 ```
 
+The AzureRM provider is configured not to auto-register resource providers because this subscription rejects Terraform's attempt to register the optional `Microsoft.CustomProviders` namespace. Before applying, make sure the resource-provider namespaces required by this deployment are already registered and allowed in the Azure subscription. If a required namespace is missing, have a subscription administrator register it before rerunning Terraform.
+
 Workflow inputs:
 - `action`: apply (or destroy to tear down)
 - `location`: West US (default)

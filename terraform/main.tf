@@ -1,6 +1,7 @@
 # Remove old terraform block (moved to versions.tf)
 provider "azurerm" {
   features {}
+  resource_provider_registrations = "none"
 }
 
 # Cloudflare provider for DNS + Origin CA cert management

@@ -578,7 +578,7 @@ resource "azurerm_storage_account" "backup_storage" {
   tags = {
     data_sensitivity     = "high"
     environment          = "dev"
-    git_commit           = "2cce38ce5615de732071459c97de4a4e0105f934"
+    git_commit           = "5674887412156de584256612804a9ffab967f208"
     git_file             = "terraform/main.tf"
     git_last_modified_at = "2026-10-25 17:56:49"
     git_last_modified_by = "hermes@agent.local"

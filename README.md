@@ -121,6 +121,8 @@ appsec-exercise/
 - GitHub CLI (gh) — for manual pipeline runs
 - AZURE_CREDENTIALS GitHub secret — JSON service principal. See "Azure Service Principal Setup" below.
 
+The GitHub Actions deployment authenticates AKS image pulls with the ACR admin credentials stored in the Kubernetes `acr-secret`; it does not create an Azure `AcrPull` role assignment. The Azure service principal therefore does not need role-assignment privileges for this deployment.
+
 ### Step 1: Deploy Infrastructure
 
 Use the manual GitHub Actions workflow:

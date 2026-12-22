@@ -532,16 +532,6 @@ resource "azurerm_kubernetes_cluster" "aks" {
   }
 }
 
-# AKS ACR Role Assignment
-# Note: The service principal must have "User Access Administrator" or "Owner" 
-# role at the subscription level to create role assignments on ACR.
-# If this fails with AuthorizationFailed, either grant the role or use a custom role.
-resource "azurerm_role_assignment" "acr_pull" {
-  scope                = azurerm_container_registry.acr.id
-  role_definition_name = "AcrPull"
-  principal_id         = azurerm_kubernetes_cluster.aks.kubelet_identity[0].object_id
-}
-
 # Data source to read AKS cluster details after creation
 # Used to get the auto-generated Application Routing DNS zone name
 data "azurerm_kubernetes_cluster" "aks" {

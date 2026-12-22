@@ -142,33 +142,6 @@ jobs:
       with:
         creds: ${{ steps.build_creds.outputs.creds_json }}
 
-    - name: Grant RBAC Permission for Role Assignment
-      if: github.event.inputs.action == 'apply'
-      run: |
-        SUB_ID=$(az account show --query "id" -o tsv)
-        CLIENT_ID=$(az account show --query "user.name" -o tsv)
-        SPN_OBJ_ID=$(az ad sp show --id "$CLIENT_ID" --query "objectId" -o tsv 2>/dev/null || echo "")
-        echo "Granting User Access Administrator to SPN (objectId: $SPN_OBJ_ID) at subscription level"
-        for attempt in $(seq 1 5); do
-          echo "RBAC grant attempt $attempt/5..."
-          if az role assignment create --assignee "$SPN_OBJ_ID" --role "User Access Administrator" --scope /subscriptions/$SUB_ID 2>/dev/null; then
-            echo "RBAC grant succeeded on attempt $attempt"
-            break
-          elif az role assignment create --assignee "$SPN_OBJ_ID" --role "Owner" --scope /subscriptions/$SUB_ID 2>/dev/null; then
-            echo "RBAC grant succeeded with Owner role on attempt $attempt"
-            break
-          else
-            echo "RBAC grant attempt $attempt failed, retrying in 10s..."
-            sleep 10
-          fi
-        done
-      continue-on-error: true
-      env:
-        AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-        AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-        AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-        AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
-
     - name: Terraform Init
       run: |
         cd terraform
